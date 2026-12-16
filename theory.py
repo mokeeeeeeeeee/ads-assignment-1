@@ -36,25 +36,25 @@ def get_student_params(student_id: str) -> dict[str, int]:
 #   "O(1)", "O(log n)", "O(n)", "O(n log n)", "O(n^2)", "O(n^3)", "O(2^n)"
 #
 # snippet_1:
-#     total = 0
-#     for i in range(n):
-#         for j in range(200):
-#             total += i + j
+#     total = 0 #1
+#     for i in range(n): #n
+#         for j in range(200): #200
+#             total += i + j #200
 #
 # snippet_2:
 #     k = 1
-#     steps = 0
+#     steps = 0 
 #     while k < n:
 #         k *= 3
 #         steps += 1
 #
 # snippet_3:
-#     total = 0
-#     for i in range(n):
-#         m = n
-#         while m > 1:
+#     total = 0 #1
+#     for i in range(n): #n
+#         m = n #1
+#         while m > 1: #n
 #             total += 1
-#             m //= 2
+#             m //= 2 #logn
 #
 # snippet_4:
 #     total = 0
@@ -74,11 +74,11 @@ def snippet_complexities() -> dict[str, str]:
     """Return a dict mapping 'snippet_1'..'snippet_5' to their tight Big-O class."""
     # TODO (Commit 2): Replace each empty string with the tightest Big-O class
     return {
-        "snippet_1": "",
-        "snippet_2": "",
-        "snippet_3": "",
-        "snippet_4": "",
-        "snippet_5": "",
+        "snippet_1": "O(n)",
+        "snippet_2": "O(log n)",
+        "snippet_3": "O(n log n)",
+        "snippet_4": "O(n^2)",
+        "snippet_5": "O(n^3)",
     }
 
 
@@ -98,7 +98,7 @@ def big_o_witness() -> tuple[float, int]:
       - 0 <= t_O(n) <= c * n^2 for ALL integers n >= n0
     """
     # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_O(n)
-    return (0, 0)
+    return (120, 1)
 
 
 def big_omega_witness() -> tuple[float, int]:
@@ -109,7 +109,7 @@ def big_omega_witness() -> tuple[float, int]:
       - t_Omega(n) >= c * n^3 for ALL integers n >= n0
     """
     # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_Omega(n)
-    return (0, 0)
+    return (1, 5) 
 
 
 def big_theta_witness() -> tuple[float, float, int]:
@@ -120,7 +120,7 @@ def big_theta_witness() -> tuple[float, float, int]:
       - c2 * n^2 <= t_Theta(n) <= c1 * n^2 for ALL integers n >= n0
     """
     # TODO (Commit 2): Return a valid (c1, c2, n0) for YOUR personalized t_Theta(n)
-    return (0, 0, 0)
+    return (5, 1, 1)
 
 
 def _print_personalized_equations() -> None:
